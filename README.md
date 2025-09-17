@@ -1,61 +1,101 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CRUD de Estações Meteorológicas com Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Este é um projeto de demonstração que implementa um CRUD (Create, Read, Update, Delete) completo para gerenciar um cadastro de estações meteorológicas. A aplicação foi desenvolvida utilizando o framework PHP Laravel e o banco de dados PostgreSQL.
 
-## About Laravel
+## Funcionalidades
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Criar:** Adicionar novas estações meteorológicas com nome, latitude e longitude.
+- **Listar:** Visualizar todas as estações cadastradas em uma tabela paginada.
+- **Editar:** Atualizar as informações de uma estação existente.
+- **Deletar:** Remover uma estação do cadastro.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tecnologias Utilizadas
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Back-end:**
+  - [PHP 8.1+](https://www.php.net/)
+  - [Laravel 10.x](https://laravel.com/)
+- **Banco de Dados:**
+  - [PostgreSQL](https://www.postgresql.org/)
+- **Front-end:**
+  - Templates [Blade](https://laravel.com/docs/blade)
+  - [Bootstrap 5](https://getbootstrap.com/) para estilização
+- **Ambiente de Desenvolvimento:**
+  - [Composer](https://getcomposer.org/) para gerenciamento de dependências PHP.
+  - [Git](https://git-scm.com/) para versionamento de código.
 
-## Learning Laravel
+## Pré-requisitos
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Antes de começar, garanta que você tenha os seguintes softwares instalados na sua máquina:
+- PHP (versão 8.1 ou superior)
+- Composer
+- PostgreSQL
+- Git
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Instalação e Execução
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Siga os passos abaixo para configurar e executar o projeto em seu ambiente local.
 
-## Laravel Sponsors
+**1. Clone o repositório:**
+```bash
+git clone [https://github.com/SEU-USUARIO/laravel-estacoes-crud.git](https://github.com/SEU-USUARIO/laravel-estacoes-crud.git)
+cd laravel-estacoes-crud
+```
+*(Lembre-se de substituir `SEU-USUARIO` pelo seu nome de usuário no GitHub)*
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**2. Instale as dependências:**
+Use o Composer para instalar todas as dependências do PHP definidas no `composer.json`.
+```bash
+composer install
+```
 
-### Premium Partners
+**3. Configure o arquivo de ambiente:**
+Copie o arquivo de exemplo `.env.example` para um novo arquivo chamado `.env`.
+```bash
+cp .env.example .env
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+**4. Gere a chave da aplicação:**
+Este comando irá gerar uma chave única para a sua aplicação no arquivo `.env`.
+```bash
+php artisan key:generate
+```
 
-## Contributing
+**5. Configure o Banco de Dados no arquivo `.env`:**
+Abra o arquivo `.env` e edite as variáveis de banco de dados para se conectarem ao seu PostgreSQL. Você precisará criar um banco de dados vazio (ex: `db_estacoes`) previamente.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=db_estacoes
+DB_USERNAME=postgres
+DB_PASSWORD=sua_senha_aqui
+```
 
-## Code of Conduct
+**6. Execute as Migrations:**
+Este comando irá criar todas as tabelas necessárias no seu banco de dados.
+```bash
+php artisan migrate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**7. Inicie o servidor local:**
+O Artisan serve iniciará a aplicação, que estará disponível em `http://127.0.0.1:8000`.
+```bash
+php artisan serve
+```
 
-## Security Vulnerabilities
+**8. Acesse a aplicação:**
+Abra seu navegador e acesse a URL: **[http://127.0.0.1:8000/estacoes](http://127.0.0.1:8000/estacoes)**
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Estrutura do Banco de Dados
 
-## License
+A aplicação utiliza uma tabela principal chamada `estacoes`, com a seguinte estrutura:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Coluna      | Tipo              | Descrição                                |
+|-------------|-------------------|------------------------------------------|
+| `id`        | `BIGINT` (PK)     | Identificador único da estação.          |
+| `nome`      | `VARCHAR(255)`    | Nome da estação.                         |
+| `latitude`  | `DECIMAL(10, 7)`  | Coordenada de latitude.                  |
+| `longitude` | `DECIMAL(10, 7)`  | Coordenada de longitude.                 |
+| `created_at`| `TIMESTAMP`       | Data e hora de criação do registro.      |
+| `updated_at`| `TIMESTAMP`       | Data e hora da última atualização.       |
